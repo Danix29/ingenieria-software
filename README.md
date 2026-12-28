@@ -7,6 +7,7 @@
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 ![UAH](https://img.shields.io/badge/UAH-GII-085041?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Completed-5DCAA5?style=for-the-badge)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 </div>
 
@@ -40,6 +41,35 @@ Introduction to software engineering principles and practice. Requirements engin
 |---|------|-------------|-------|
 | PECL1 | [talleres-mecanicos](./pecl1-talleres-mecanicos/) | SRS (IEEE 830) + full UML suite (use cases, class, sequence ×4, deployment diagrams) for a national chain of mechanic workshops | Draw.io |
 | PECL2 | [agenda-digital](./pecl2-agenda-digital/) | Digital agenda class hierarchy with inheritance (contacts, appointments, tasks), JUnit unit tests, cyclomatic complexity analysis and black/white-box testing of a stock-management function | Java · Maven · JUnit |
+
+---
+
+
+## UML architecture overview
+
+```mermaid
+flowchart LR
+    subgraph Actors["Actors"]
+        C["Cajero"]
+        M["Mecánico"]
+        G["Gestor"]
+        CO["Comercial"]
+    end
+    subgraph System["Sistema de Talleres Mecánicos"]
+        UI["Capa de Presentación"]
+        BL["Lógica de Negocio"]
+        DM["Modelo de Dominio"]
+        DA["Persistencia / Datos"]
+    end
+    C --> UI
+    M --> UI
+    G --> UI
+    CO --> UI
+    UI --> BL --> DM
+    BL --> DA
+```
+
+*Source diagrams (`.drawio`) are stored under `pecl1-talleres-mecanicos/`.*
 
 ---
 
